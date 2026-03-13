@@ -21,10 +21,10 @@ namespace ProgrammazioneAsincrona
         public MainWindow()
         {
             InitializeComponent();
-
+            BtnStamp.IsEnabled = false;
         }
 
-        char[] alfabeto = new char[] { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'Q', 'W', 'R', 'T', 'Y', 'U', 'O', 'P', 'S', 'J', 'K', 'L', 'Z', 'X', 'C', 'V', 'B', 'N', 'M' };
+        char[] alfabeto = new char[] { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'Q', 'W', 'R', 'T', 'Y', 'U', 'O', 'P', 'S', 'J', 'K', 'L', 'Z', 'X', 'C', 'V', 'B', 'N', 'M' };// Array che contiene tutte le lettere da ciclare
         string _parola = null;
         char _lettera;
         int _lunghezzaParola;
@@ -32,43 +32,59 @@ namespace ProgrammazioneAsincrona
         
         Random rnd = new Random();
         
-        private async void Button_Click(object sender, RoutedEventArgs e)
+        private async void Button_Click(object sender, RoutedEventArgs e)// Bottone start
         {
-
+            BtnStamp.IsEnabled = true;//Disattivo il bottone pk se lo si clicca pima di start riempe la parola di caratteri vuoti
             int indice = 0;
             while (true) 
             {
                 _lettera = alfabeto[indice];
-                indice = rnd.Next(0,25);
+                indice = rnd.Next(0,25);// sorteggia una lettera casuale 
                 TxtLettere.Clear();
                 TxtLettere.Text = _lettera.ToString();
-                await Task.Delay(100);
+                await Task.Delay(100);// permette l'esecuzione senza deadlock
             }
             
         }
 
         private async void Button_Click1(object sender, RoutedEventArgs e)
         {
+            
             _parola = _parola + _lettera;
             TxtParola.Clear();
             TxtParola.Text = _parola;
-            if (_parola.Length == _lunghezzaParola)
+            if (_parola.Length >= _lunghezzaParola)// Aggiunge alla lista la parola appena il la parola raggiunge la lunghezza desiderata  
             {
                 LstParole.Items.Add(_parola);
                 _parola = null ; 
             }
 
+            
+
             await Task.Delay(100);
         }
 
-        private async void BtnLeggi_Click(object sender, RoutedEventArgs e)
+        private void BtnPiu_Click(object sender, RoutedEventArgs e)
         {
-            string Nletere = TxtNumeroLettere.Text;
-            _lunghezzaParola = int.Parse(Nletere);
+            TxtNlettre.Clear();
+            _lunghezzaParola++;
+            TxtNlettre.Text = _lunghezzaParola.ToString();
 
-            await Task.Delay(100);
         }
 
-        
+        private void BtnMeno_Click(object sender, RoutedEventArgs e)
+        {
+            if(_lunghezzaParola == 0)
+            {
+                MessageBox.Show("Il valore non puo essere negativo");// Evita che la lunghezza della parola sia negativa 
+            }
+            else
+            {
+                TxtNlettre.Clear();
+                _lunghezzaParola--;
+                TxtNlettre.Text = _lunghezzaParola.ToString();
+            }
+            
+        }
     }
 }

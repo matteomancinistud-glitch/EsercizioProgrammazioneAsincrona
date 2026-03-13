@@ -7,16 +7,17 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <Button x:Name="BtnStart" Content="Start" HorizontalAlignment="Left" Margin="52,201,0,0" VerticalAlignment="Top" Height="90" Width="143" Click="Button_Click"/>
-        <TextBox x:Name="TxtLettere" HorizontalAlignment="Left" Margin="52,59,0,0" Text="TextBox" VerticalAlignment="Top" Width="143" Height="113"/>
-        <TextBox x:Name="TxtParola" HorizontalAlignment="Left" Margin="230,59,0,0"  Text="TextBox" VerticalAlignment="Top" Width="296" Height="41"/>
+        <Button x:Name="BtnStart" Content="Start" HorizontalAlignment="Left" Margin="52,201,0,0" VerticalAlignment="Top" Height="90" Width="143" Click="Button_Click" FontSize="24" BorderBrush="Black" Foreground="#FF020202" Background="#FFEADC80"/>
+        <TextBox x:Name="TxtLettere" HorizontalAlignment="Left" Margin="52,59,0,0" Text="" VerticalAlignment="Top" Width="143" Height="113" IsEnabled="False" FontSize="36"/>
+        <TextBox x:Name="TxtParola" HorizontalAlignment="Left" Margin="230,59,0,0"  Text="" VerticalAlignment="Top" Width="296" Height="41" IsEnabled="False" FontSize="16"/>
         <ListBox x:Name="LstParole" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="565,59,10,10" />
         <Label x:Name="LblLettere"  Content="Lettera" HorizontalAlignment="Left" Margin="54,33,0,0" VerticalAlignment="Top" Width="118"/>
         <Label Content="Parola" HorizontalAlignment="Left" Margin="230,33,0,0" VerticalAlignment="Top" Width="118"/>
-        <TextBox x:Name="TxtNumeroLettere" HorizontalAlignment="Left" Margin="230,131,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="296" Height="41"/>
         <Label Content="Numero di lettere" HorizontalAlignment="Left" Margin="230,105,0,0" VerticalAlignment="Top" Width="118"/>
-        <Button x:Name="BtnStamp" Content="Stampa" HorizontalAlignment="Left" Margin="52,296,0,0" VerticalAlignment="Top" Height="90" Width="143" Click="Button_Click1"/>
-        <Button x:Name="BtnLeggi" Content="Conferma" HorizontalAlignment="Left" Height="90" Margin="289,201,0,0" VerticalAlignment="Top" Width="148" Click="BtnLeggi_Click"/>
+        <Button x:Name="BtnStamp" Content="Stampa" HorizontalAlignment="Left" Margin="52,296,0,0" VerticalAlignment="Top" Height="90" Width="143" Click="Button_Click1" FontSize="24" Background="#FFF59C1A" BorderBrush="Black"/>
+        <TextBox x:Name="TxtNlettre" HorizontalAlignment="Left" Margin="230,131,0,0"  Text="" VerticalAlignment="Top" Width="296" Height="41" IsEnabled="False" FontSize="16"/>
+        <Button x:Name="BtnMeno" Content="-1" HorizontalAlignment="Left" Margin="230,201,0,0" VerticalAlignment="Top" Height="90" Width="118" Click="BtnMeno_Click" FontSize="24" Background="#FFEA3B3B"/>
+        <Button x:Name="BtnPiu" Content="+1" HorizontalAlignment="Left" Margin="400,201,0,0" VerticalAlignment="Top" Height="90" Width="126" Click="BtnPiu_Click" FontSize="24" Background="#FFABFF00"/>
 
     </Grid>
 </Window>
